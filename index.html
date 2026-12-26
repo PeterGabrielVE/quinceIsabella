@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años · Isabella Pérez | 16 Ene 2027</title>
+  <meta name="description" content="¡Estás invitado a celebrar los 15 años de Isabella Pérez! Sábado 16 de enero de 2027 a las 5:00 PM en Mi Casa." />
+  <meta property="og:title" content="✨ Mis XV Años · Isabella Pérez" />
+  <meta property="og:description" content="Sábado 16 de enero de 2027 · 5:00 PM · Mi Casa. ¡Ven a celebrar conmigo!" />
+  <meta property="og:image" content="assets/img/isabella-xv.jpg" />
+  <meta name="theme-color" content="#ff1f6e" />
+
+  <!-- Tipografías modernas en tendencia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo de confeti interactivo -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fondo con auroras suaves en movimiento -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- ============================================
+       PANTALLA DE BIENVENIDA / SOBRE INTERACTIVO
+       ============================================ -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Invitación de XV años de Isabella Pérez">
+    <div class="intro-sparkles" aria-hidden="true">
+      <span class="spark s1">✦</span>
+      <span class="spark s2">★</span>
+      <span class="spark s3">✦</span>
+      <span class="spark s4">✿</span>
+      <span class="spark s5">✦</span>
+    </div>
+
+    <div class="envelope-stage">
+      <p class="intro-eyebrow">¡TIENES UNA INVITACIÓN VIP!</p>
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-top-flap"></div>
+        <div class="envelope-letter">
+          <span class="letter-tag">16 · 01 · 2027</span>
+          <span class="letter-xv">XV</span>
+          <span class="letter-name">Isabella Pérez</span>
+        </div>
+        <div class="envelope-pocket"></div>
+        <button id="open-invite-btn" class="wax-seal" type="button" aria-label="Abrir invitación de Isabella Pérez">
+          <span class="seal-ring"></span>
+          <span class="seal-text">XV</span>
+          <span class="seal-sub">ABRIR</span>
+        </button>
+      </div>
+      <button id="open-invite-cta" class="intro-cta-btn" type="button">
+        <span>Toca para abrir la fiesta</span>
+        <span class="cta-arrow" aria-hidden="true">🎉</span>
+      </button>
+      <p class="intro-hint">Enciende el sonido para vivir la experiencia completa ✨</p>
+    </div>
+  </div>
+
+  <!-- Barra de navegación flotante moderna -->
+  <header class="floating-nav" id="floating-nav">
+    <a href="#inicio" class="nav-brand">
+      <span class="brand-badge">XV</span>
+      <span class="brand-text">Isabella</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones de la invitación">
+      <a href="#cuenta-regresiva">Falta poco</a>
+      <a href="#mi-historia">Ayer y Hoy</a>
+      <a href="#detalles">Detalles</a>
+      <a href="#itinerario">Fiesta</a>
+      <a href="#deseos">Deseos</a>
+    </nav>
+    <a href="#rsvp" class="nav-rsvp-btn">Confirmar 💌</a>
+  </header>
+
+  <!-- Controles flotantes (Música + Confeti) -->
+  <div class="floating-controls" aria-label="Controles interactivos">
+    <button id="music-toggle" class="ctrl-fab" type="button" aria-pressed="false" title="Vals de XV años">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="ctrl-label" id="music-label">Vals</span>
+    </button>
+    <button id="confetti-btn" class="ctrl-fab ctrl-party" type="button" title="¡Lanzar confeti!">
+      <span aria-hidden="true">🎉</span>
+      <span class="ctrl-label">¡Festeja!</span>
+    </button>
+  </div>
+
+  <main id="main-content">
+    <!-- ============================================
+         HERO EDITORIAL DINÁMICO
+         ============================================ -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="pill-row">
+            <span class="hero-pill pill-hot">✨ Edición Especial XV</span>
+            <span class="hero-pill pill-gold">Sábado 16 Ene 2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-script">Mis Quince</span>
+            <span class="title-main">Isabella <span class="title-accent">Pérez</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            ¡Llegó el momento de soñar en grande, reír sin parar y bailar hasta que nos duelan los pies!
+            Quiero celebrar mis <strong>15 años</strong> rodeada de las personas que más alegría le dan a mi vida.
+          </p>
+
+          <div class="hero-quick-meta">
+            <div class="quick-chip">
+              <span class="chip-icon">📅</span>
+              <div>
+                <small>Fecha</small>
+                <strong>Sábado 16/01/2027</strong>
+              </div>
+            </div>
+            <div class="quick-chip">
+              <span class="chip-icon">🕔</span>
+              <div>
+                <small>Hora</small>
+                <strong>5:00 PM</strong>
+              </div>
+            </div>
+            <div class="quick-chip">
+              <span class="chip-icon">🏡</span>
+              <div>
+                <small>Lugar</small>
+                <strong>Mi Casa</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#rsvp" class="btn btn-primary">
+              <span>Confirmar mi asistencia</span>
+              <span class="btn-spark" aria-hidden="true">✦</span>
+            </a>
+            <button id="hero-calendar-btn" type="button" class="btn btn-secondary">
+              <span>Guardar en calendario</span>
+              <span aria-hidden="true">📆</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="photo-showcase" id="tilt-card">
+            <div class="photo-arch">
+              <img src="assets/img/isabella-xv.jpg" alt="Isabella Pérez sonriendo con traje fucsia elegante" class="hero-img" />
+              <div class="photo-glow"></div>
+            </div>
+
+            <!-- Stickers flotantes en tendencia -->
+            <div class="floating-sticker sticker-xv">
+              <span class="sticker-big">15</span>
+              <span class="sticker-small">AÑOS</span>
+            </div>
+
+            <div class="floating-sticker sticker-date">
+              <span>🎈</span>
+              <div>
+                <strong>16 ENE</strong>
+                <small>5:00 PM</small>
+              </div>
+            </div>
+
+            <div class="floating-sticker sticker-note">
+              <span>¡Te espero en casa! 💖</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee infinito estilo editorial -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>✦ ISABELLA PÉREZ</span>
+          <span>💖 MIS XV AÑOS</span>
+          <span>✦ SÁBADO 16 DE ENERO 2027</span>
+          <span>🕔 5:00 PM</span>
+          <span>🏡 MI CASA</span>
+          <span>🎉 ¡A CELEBRAR EN GRANDE!</span>
+          <span>✦ ISABELLA PÉREZ</span>
+          <span>💖 MIS XV AÑOS</span>
+          <span>✦ SÁBADO 16 DE ENERO 2027</span>
+          <span>🕔 5:00 PM</span>
+          <span>🏡 MI CASA</span>
+          <span>🎉 ¡A CELEBRAR EN GRANDE!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CUENTA REGRESIVA EN VIVO
+         ============================================ -->
+    <section id="cuenta-regresiva" class="section countdown-section">
+      <div class="container">
+        <div class="countdown-banner reveal">
+          <div class="section-header center">
+            <span class="eyebrow">⏳ LA EMOCIÓN CRECE</span>
+            <h2>Cuenta regresiva para el gran día</h2>
+            <p class="subtitle">Falta muy poquito para abrir las puertas y empezar esta fiesta inolvidable</p>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="time-card">
+              <span class="time-num" id="cd-days">00</span>
+              <span class="time-label">Días</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card">
+              <span class="time-num" id="cd-hours">00</span>
+              <span class="time-label">Horas</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card">
+              <span class="time-num" id="cd-mins">00</span>
+              <span class="time-label">Minutos</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card time-card-accent">
+              <span class="time-num" id="cd-secs">00</span>
+              <span class="time-label">Segundos</span>
+            </div>
+          </div>
+
+          <p id="countdown-status" class="countdown-status">
+            Sábado 16 de enero de 2027 · 5:00 PM · ¡Prepara tu mejor sonrisa! ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         AYER Y HOY: EL VIAJE DE ISABELLA
+         ============================================ -->
+    <section id="mi-historia" class="section story-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">📸 DE PEQUEÑA A MIS XV</span>
+          <h2>15 años de sonrisas y <span class="italic-accent">momentos mágicos</span></h2>
+          <p class="subtitle">
+            La misma chispa, los mismos sueños bonitos y las mismas ganas de llenar cada rincón de alegría.
+            ¡Desliza o toca las fotos para ver cómo pasó el tiempo!
+          </p>
+        </div>
+
+        <!-- Selector interactivo de vista -->
+        <div class="story-toggle-wrap reveal">
+          <div class="segmented-control" role="tablist" aria-label="Vista de galería Ayer y Hoy">
+            <button class="seg-btn active" type="button" data-view="polaroids" role="tab" aria-selected="true">
+              ✨ Polaroids
+            </button>
+            <button class="seg-btn" type="button" data-view="slider" role="tab" aria-selected="false">
+              🪄 Comparador Ayer / Hoy
+            </button>
+          </div>
+        </div>
+
+        <!-- Vista 1: Polaroids Scrapbook Interactivas -->
+        <div id="view-polaroids" class="polaroid-stage reveal">
+          <figure class="polaroid polaroid-left" data-lightbox="assets/img/isabella-nina.jpg" data-caption="Ayer · Pequeña soñadora con la sonrisa más linda 💕">
+            <div class="tape tape-pink" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="assets/img/isabella-nina.jpg" alt="Isabella Pérez de niña con vestido de cuadros rojo y lentes" />
+            </div>
+            <figcaption>
+              <span class="polaroid-tag">AYER · PEQUEÑA ISA</span>
+              <p class="handwriting">“Desde chiquita ya sabía posar para la foto” 🎀</p>
+            </figcaption>
+          </figure>
+
+          <div class="story-heart-connector" aria-hidden="true">
+            <span class="connector-pill">15 años después</span>
+            <div class="connector-arrow">➜</div>
+          </div>
+
+          <figure class="polaroid polaroid-right" data-lightbox="assets/img/isabella-xv.jpg" data-caption="Hoy · Lista para brillar en mis XV años ✨">
+            <div class="tape tape-gold" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="assets/img/isabella-xv.jpg" alt="Isabella Pérez hoy con traje fucsia vibrante y sonrisa radiante" />
+            </div>
+            <figcaption>
+              <span class="polaroid-tag tag-hot">HOY · MIS XV AÑOS</span>
+              <p class="handwriting">“¡Lista para celebrar esta nueva etapa contigo!” ✨</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Vista 2: Comparador interactivo Before / After -->
+        <div id="view-slider" class="compare-stage hidden">
+          <div class="compare-box" id="compare-box">
+            <img src="assets/img/isabella-xv.jpg" alt="Isabella hoy" class="compare-img compare-after" />
+            <div class="compare-before-wrap" id="compare-before-wrap">
+              <img src="assets/img/isabella-nina.jpg" alt="Isabella de niña" class="compare-img compare-before" />
+            </div>
+            <span class="compare-badge badge-left">Ayer 🎀</span>
+            <span class="compare-badge badge-right">Hoy · XV ✨</span>
+            <div class="compare-divider" id="compare-divider">
+              <div class="compare-handle" aria-hidden="true">↔</div>
+            </div>
+            <input
+              type="range"
+              id="compare-range"
+              class="compare-range"
+              min="5"
+              max="95"
+              value="50"
+              aria-label="Desliza para comparar a Isabella de niña y hoy"
+            />
+          </div>
+          <p class="compare-tip">Mueve el deslizador de lado a lado para viajar en el tiempo ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         DETALLES DEL EVENTO — BENTO GRID MODERNO
+         ============================================ -->
+    <section id="detalles" class="section details-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">📍 TODO LO QUE NECESITAS SABER</span>
+          <h2>Coordenadas de la <span class="italic-accent">Celebración</span></h2>
+          <p class="subtitle">Una tarde y noche llena de cariño, música, fotos y sabor en casa</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tarjeta Fecha y Hora -->
+          <article class="bento-card bento-date reveal">
+            <div class="bento-icon-circle icon-pink">📅</div>
+            <span class="bento-kicker">CUÁNDO</span>
+            <h3>Sábado 16 de Enero, 2027</h3>
+            <p class="bento-highlight">A partir de las <strong>5:00 PM</strong></p>
+            <p class="bento-desc">
+              ¡Llega temprano para disfrutar desde el primer brindis, tomarnos muchas fotos y pasar una tarde increíble!
+            </p>
+            <div class="bento-actions">
+              <button type="button" class="btn-chip" id="add-gcal-btn">Google Calendar ↗</button>
+              <button type="button" class="btn-chip btn-chip-outline" id="download-ics-btn">Descargar .ics ⬇</button>
+            </div>
+          </article>
+
+          <!-- Tarjeta Lugar: Mi Casa -->
+          <article class="bento-card bento-place reveal">
+            <div class="bento-icon-circle icon-gold">🏡</div>
+            <span class="bento-kicker">DÓNDE</span>
+            <h3>Mi Casa</h3>
+            <p class="bento-highlight">El lugar donde nacen los mejores recuerdos 💖</p>
+            <p class="bento-desc">
+              Preparamos cada rincón con muchísimo amor, luces, música y sorpresas para recibirte como te mereces.
+            </p>
+            <div class="house-illustration">
+              <span class="house-pin">📍</span>
+              <div>
+                <strong>Casa de la Familia Pérez</strong>
+                <small>¡Si necesitas la ubicación exacta, pídemela por WhatsApp!</small>
+              </div>
+            </div>
+            <div class="bento-actions">
+              <button type="button" class="btn-chip btn-chip-hot" id="location-btn">Pedir ubicación por WhatsApp 💬</button>
+            </div>
+            <p class="personal-note">🎟️ Invitación personal e intransferible · Válida únicamente para quien recibe este enlace.</p>
+          </article>
+
+          <!-- Tarjeta Dress Code -->
+          <article class="bento-card bento-dress reveal">
+            <div class="bento-icon-circle icon-lilac">👗</div>
+            <span class="bento-kicker">DRESS CODE</span>
+            <h3>Alegre &amp; Chic</h3>
+            <p class="bento-desc">
+              Ven cómodo(a), radiante y con zapatos listos para la pista de baile. ¡Queremos verte brillar!
+            </p>
+            <div class="palette-note">
+              <small>Colores sugeridos:</small>
+              <div class="swatches" aria-label="Paleta sugerida de colores">
+                <span class="swatch" style="--sw:#FFE4E6" title="Rosa pastel"></span>
+                <span class="swatch" style="--sw:#FDE68A" title="Dorado suave"></span>
+                <span class="swatch" style="--sw:#DDD6FE" title="Lavanda"></span>
+                <span class="swatch" style="--sw:#A7F3D0" title="Menta"></span>
+                <span class="swatch" style="--sw:#1F2937" title="Negro clásico"></span>
+                <span class="swatch" style="--sw:#FFFFFF" title="Blanco"></span>
+              </div>
+              <small class="reserved-tip">Psst: el <strong>fucsia vibrante</strong> es el color estrella de Isabella 😉</small>
+            </div>
+          </article>
+
+          <!-- Tarjeta Regalo / Presencia -->
+          <article class="bento-card bento-gift reveal">
+            <div class="bento-icon-circle icon-mint">🎁</div>
+            <span class="bento-kicker">EL MEJOR REGALO</span>
+            <h3>Tu compañía y buena vibra</h3>
+            <p class="bento-desc">
+              Compartir este día contigo es lo más importante para mí. Si deseas tener un detalle adicional, ¡será recibido con todo el corazón!
+            </p>
+            <div class="vibe-tags">
+              <span>💃 Ganas de bailar</span>
+              <span>📸 Mil fotos</span>
+              <span>🤗 Abrazos</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         ITINERARIO DE LA FIESTA
+         ============================================ -->
+    <section id="itinerario" class="section schedule-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">🪩 PROGRAMA DE LA TARDE Y NOCHE</span>
+          <h2>Así vamos a <span class="italic-accent">celebrar</span></h2>
+          <p class="subtitle">Cada momento está pensado para reír, compartir y crear recuerdos para siempre</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">📸</div>
+            <div class="timeline-card">
+              <span class="timeline-hour">5:00 PM</span>
+              <h3>Bienvenida y Fotos</h3>
+              <p>¡Abren las puertas de casa! Llegada de invitados, abrazos, bebidas refrescantes y fotitos con la quinceañera.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🥂</div>
+            <div class="timeline-card">
+              <span class="timeline-hour">6:15 PM</span>
+              <h3>Brindis y Palabras Especiales</h3>
+              <p>Un momento lleno de emoción para agradecer a mi familia, amigos y a todos los que forman parte de estos 15 años.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">💃</div>
+            <div class="timeline-card">
+              <span class="timeline-hour">6:45 PM</span>
+              <h3>El Gran Vals de los XV</h3>
+              <p>El instante más mágico de la noche: suena el vals para celebrar este sueño cumplido junto a las personas más especiales.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🍽️</div>
+            <div class="timeline-card">
+              <span class="timeline-hour">7:30 PM</span>
+              <h3>Cena y Mesa de Delicias</h3>
+              <p>A recargar energías con comida riquísima, pasapalos y buena conversación antes de encender la pista.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot">🎂</div>
+            <div class="timeline-card">
+              <span class="timeline-hour">8:30 PM</span>
+              <h3>¡Cumpleaños Feliz, Pastel y Fiesta!</h3>
+              <p>Cantamos juntos, pedimos los deseos de los XV y nos lanzamos a bailar sin parar con los mejores temas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         MURO DE BUENOS DESEOS Y PLAYLIST
+         ============================================ -->
+    <section id="deseos" class="section wishes-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">💌 BUZÓN DE CARIÑO &amp; PLAYLIST</span>
+          <h2>Déjale un deseo a <span class="italic-accent">Isabella</span></h2>
+          <p class="subtitle">Escribe un mensajito bonito y sugiere la canción que NO puede faltar en la fiesta 🎶</p>
+        </div>
+
+        <div class="wishes-layout">
+          <form id="wish-form" class="wish-form-card reveal">
+            <h3>Escribe tu nota ✨</h3>
+            <div class="field">
+              <label for="wish-name">Tu nombre</label>
+              <input id="wish-name" type="text" placeholder="Ej. Camila, Tía Ana..." required maxlength="40" />
+            </div>
+
+            <div class="field">
+              <label for="wish-message">Tu mensaje de XV años</label>
+              <textarea id="wish-message" rows="3" placeholder="¡Feliz cumpleaños Isa! Que todos tus sueños se cumplan..." required maxlength="200"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="wish-song">🎵 Canción que recomiendas (opcional)</label>
+              <input id="wish-song" type="text" placeholder="Ej. Tu canción favorita de pop, salsa o merengue..." maxlength="60" />
+            </div>
+
+            <div class="field">
+              <label>Elige tu sticker</label>
+              <div class="emoji-picker" id="emoji-picker" role="radiogroup" aria-label="Elegir sticker">
+                <button type="button" class="emoji-opt active" data-emoji="💖">💖</button>
+                <button type="button" class="emoji-opt" data-emoji="🎉">🎉</button>
+                <button type="button" class="emoji-opt" data-emoji="✨">✨</button>
+                <button type="button" class="emoji-opt" data-emoji="👑">👑</button>
+                <button type="button" class="emoji-opt" data-emoji="💃">💃</button>
+                <button type="button" class="emoji-opt" data-emoji="🎂">🎂</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Publicar mi deseo 💖
+            </button>
+          </form>
+
+          <div class="wishes-wall reveal">
+            <div class="wall-header">
+              <h3>Muro de la alegría</h3>
+              <span class="wall-count" id="wish-count">3 mensajes</span>
+            </div>
+            <div id="wishes-list" class="wishes-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CONFIRMACIÓN DE ASISTENCIA (RSVP) + PASE VIP
+         ============================================ -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container">
+        <div class="rsvp-shell reveal">
+          <div class="rsvp-intro">
+            <span class="eyebrow eyebrow-light">🎟️ INVITACIÓN PERSONAL</span>
+            <h2>¿Nos acompañas a celebrar?</h2>
+            <p>
+              Esta invitación es <strong>personal e intransferible</strong>, válida únicamente para ti
+              (quien recibió este enlace). Confirma tu asistencia para generar tu <strong>Pase VIP personal</strong>.
+            </p>
+
+            <div class="rsvp-summary-pills">
+              <span>📅 Sábado 16/01/2027</span>
+              <span>🕔 5:00 PM</span>
+              <span>🏡 Mi Casa</span>
+              <span>👤 Pase para 1 persona</span>
+            </div>
+          </div>
+
+          <div class="rsvp-panel">
+            <form id="rsvp-form" class="rsvp-form">
+              <div class="field">
+                <label for="rsvp-name">Tu nombre y apellido</label>
+                <input id="rsvp-name" type="text" placeholder="¿Cómo te llamas?" required maxlength="50" />
+              </div>
+
+              <div class="field">
+                <label>¿Asistirás a la fiesta?</label>
+                <div class="attend-options">
+                  <label class="attend-radio">
+                    <input type="radio" name="attendance" value="si" checked />
+                    <span>🎉 ¡Sí, allá estaré!</span>
+                  </label>
+                  <label class="attend-radio">
+                    <input type="radio" name="attendance" value="no" />
+                    <span>💔 No podré ir</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rsvp-note">Mensaje rápido para Isabella (opcional)</label>
+                <input id="rsvp-note" type="text" placeholder="¡Qué emoción, nos vemos pronto!" maxlength="80" />
+              </div>
+
+              <p class="rsvp-personal-hint">✨ Recuerda: este enlace es personal y el pase corresponde a <strong>1 persona</strong>.</p>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg">
+                Confirmar y obtener mi Pase VIP ✨
+              </button>
+            </form>
+
+            <!-- Pase VIP Digital generado al confirmar -->
+            <div id="vip-pass" class="vip-pass hidden" aria-live="polite">
+              <div class="vip-ticket">
+                <div class="vip-top">
+                  <span class="vip-badge">★ PASE VIP PERSONAL ★</span>
+                  <span class="vip-xv">XV</span>
+                </div>
+                <h3 class="vip-title">Isabella Pérez</h3>
+                <p class="vip-guest-line">Invitado(a): <strong id="vip-guest-name">—</strong></p>
+                <div class="vip-meta-grid">
+                  <div><small>FECHA</small><strong>16 ENE 2027</strong></div>
+                  <div><small>HORA</small><strong>5:00 PM</strong></div>
+                  <div><small>LUGAR</small><strong>MI CASA</strong></div>
+                  <div><small>ACCESO</small><strong id="vip-guest-count">Personal (1 persona)</strong></div>
+                </div>
+                <div class="vip-barcode" aria-hidden="true">
+                  <span>PASE PERSONAL · INTRANSFERIBLE</span>
+                </div>
+              </div>
+
+              <p class="vip-tip" id="vip-status-msg">
+                ¡Yay! 🎉 Toma una captura de tu Pase VIP y compártelo por WhatsApp para confirmar.
+              </p>
+
+              <div class="vip-actions">
+                <button type="button" id="send-whatsapp-btn" class="btn btn-whatsapp">
+                  Enviar confirmación por WhatsApp 💬
+                </button>
+                <button type="button" id="edit-rsvp-btn" class="btn btn-secondary">
+                  Editar respuesta
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Alegre -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-monogram">XV · IP</div>
+      <p class="footer-quote">“Los mejores momentos se viven bailando y rodeados de amor.”</p>
+      <p class="footer-meta">Isabella Pérez · Sábado 16 de Enero de 2027 · 5:00 PM · Mi Casa</p>
+      <button type="button" class="footer-party-btn" id="footer-confetti-btn">
+        Toca para más confeti 🎊
+      </button>
+    </div>
+  </footer>
+
+  <!-- Lightbox para ver fotos en grande -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar foto">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Fotografía de Isabella" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
